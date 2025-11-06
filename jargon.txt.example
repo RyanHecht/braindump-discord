@@ -1,0 +1,30 @@
+# Example jargon.txt file for the braindump Discord bot
+# Add one term per line
+# These terms will be used to improve transcription accuracy
+
+# Programming terms
+API
+REST
+GraphQL
+microservices
+Kubernetes
+Docker
+CI/CD
+DevOps
+
+# Machine Learning
+neural network
+deep learning
+transformer
+attention mechanism
+backpropagation
+gradient descent
+
+# Business terms
+OKR
+KPI
+stakeholder
+retrospective
+sprint planning
+
+# Add your custom domain-specific terms below:
