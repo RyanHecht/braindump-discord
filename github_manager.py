@@ -37,11 +37,11 @@ class GitHubManager:
         try:
             contents = self.repo.get_contents(Config.JARGON_FILE_PATH)
             jargon_text = contents.decoded_content.decode('utf-8')
-            # Split by newlines and filter empty lines
+            # Split by newlines and filter empty lines and comments
             self.jargon_cache = [
                 line.strip() 
                 for line in jargon_text.split('\n') 
-                if line.strip()
+                if line.strip() and not line.strip().startswith('#')
             ]
             logger.info(f"Loaded {len(self.jargon_cache)} jargon terms from GitHub")
             return self.jargon_cache

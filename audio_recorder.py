@@ -170,8 +170,15 @@ class AudioRecorder:
                 audio_array = audio_array.reshape(-1, 2).mean(axis=1).astype(np.int16)
             
             # Downsample from 48kHz to 16kHz for Whisper
-            # Simple downsampling by taking every 3rd sample
-            audio_array = audio_array[::3]
+            # Using simple decimation with averaging to reduce aliasing
+            # For production, consider using scipy.signal.resample for better quality
+            window_size = 3
+            if len(audio_array) >= window_size:
+                # Average every 3 samples to reduce aliasing before downsampling
+                padded_length = (len(audio_array) // window_size) * window_size
+                audio_trimmed = audio_array[:padded_length]
+                audio_reshaped = audio_trimmed.reshape(-1, window_size)
+                audio_array = audio_reshaped.mean(axis=1).astype(np.int16)
             
             return audio_array.tobytes()
         

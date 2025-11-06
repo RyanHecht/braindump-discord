@@ -153,8 +153,10 @@ class BraindumpBot(commands.Bot):
             full_text = '\n\n'.join(buffer['segments'])
             
             # Create metadata
+            # Use display_name for better compatibility with Discord's username system
+            user_display = user.display_name if hasattr(user, 'display_name') else user.name
             metadata = {
-                'User': f"{user.name}#{user.discriminator}",
+                'User': user_display,
                 'User ID': str(user.id),
                 'Segments': len(buffer['segments'])
             }

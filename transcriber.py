@@ -91,8 +91,8 @@ class Transcriber:
             # Clean up temporary file
             try:
                 Path(temp_path).unlink()
-            except:
-                pass
+            except (FileNotFoundError, PermissionError) as e:
+                logger.warning(f"Could not delete temporary file {temp_path}: {e}")
             
             return transcription.strip()
         
@@ -183,8 +183,8 @@ class OpenAITranscriber:
             # Clean up
             try:
                 Path(temp_path).unlink()
-            except:
-                pass
+            except (FileNotFoundError, PermissionError) as e:
+                logger.warning(f"Could not delete temporary file {temp_path}: {e}")
             
             return response.text.strip()
         
